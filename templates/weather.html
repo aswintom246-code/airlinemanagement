@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather | SKYFLY</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .card {
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            width:420px;
+            text-align:center;
+            box-shadow:0 20px 40px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity:0; transform: translateY(20px);}
+            to { opacity:1; transform: translateY(0);}
+        }
+
+        h2 {
+            color:#003d99;
+            margin-bottom:20px;
+        }
+
+        .weather-icon {
+            font-size:50px;
+            margin-bottom:10px;
+        }
+
+        .temp {
+            font-size:22px;
+            font-weight:bold;
+            margin:10px 0;
+        }
+
+        .low { color:green; font-weight:bold; }
+        .medium { color:orange; font-weight:bold; }
+        .high { color:red; font-weight:bold; }
+
+        .alert {
+            margin-top:15px;
+            padding:10px;
+            border-radius:8px;
+            font-size:14px;
+        }
+
+        .alert-low {
+            background:#e6f9ec;
+            color:green;
+        }
+
+        .alert-medium {
+            background:#fff3cd;
+            color:#856404;
+        }
+
+        .alert-high {
+            background:#f8d7da;
+            color:#721c24;
+        }
+
+        a {
+            display:inline-block;
+            margin-top:20px;
+            padding:8px 16px;
+            background:#007bff;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Weather at {{ city }} ({{ airport }})</h2>
+
+    <!-- Weather Icon -->
+    <div class="weather-icon">
+        {% if "Clear" in weather %}
+            ☀
+        {% elif "Rain" in weather %}
+            🌧
+        {% elif "Cloud" in weather %}
+            ☁
+        {% elif "Thunderstorm" in weather %}
+            ⛈
+        {% elif "Mist" in weather %}
+            🌫
+        {% else %}
+            🌤
+        {% endif %}
+    </div>
+
+    <p><strong>Condition:</strong> {{ weather }}</p>
+
+    <div class="temp">
+        {{ temp }} °C
+    </div>
+
+    <p><strong>Delay Risk:</strong>
+        {% if delay == "LOW" %}
+            <span class="low">🟢 LOW</span>
+        {% elif delay == "MEDIUM" %}
+            <span class="medium">🟡 MEDIUM</span>
+        {% else %}
+            <span class="high">🔴 HIGH</span>
+        {% endif %}
+    </p>
+
+    <hr style="margin:25px 0;">
+
+<h3>📅 5-Day Forecast</h3>
+
+<table style="width:100%; margin-top:15px; border-collapse:collapse;">
+    <tr style="background:#007bff; color:white;">
+        <th style="padding:8px;">Date</th>
+        <th style="padding:8px;">Temperature (°C)</th>
+        <th style="padding:8px;">Condition</th>
+    </tr>
+
+    {% for day in forecast %}
+<tr
+{% if "rain" in day.condition.lower() %}
+    style="background:#fff3cd;"
+{% elif "storm" in day.condition.lower() %}
+    style="background:#f8d7da;"
+{% else %}
+    style="background:#f4f8ff;"
+{% endif %}
+>
+    <td style="padding:8px;">{{ day.date }}</td>
+    <td style="padding:8px;">{{ day.temp }}</td>
+    <td style="padding:8px;">{{ day.condition }}</td>
+</tr>
+{% endfor %}
+    
+</table>
+
+    <!-- Smart Alert Message -->
+    {% if delay == "LOW" %}
+        <div class="alert alert-low">
+            ✅ Weather is clear. Smooth journey expected.
+        </div>
+    {% elif delay == "MEDIUM" %}
+        <div class="alert alert-medium">
+            ⚠ Moderate weather conditions. Keep checking updates.
+        </div>
+    {% else %}
+        <div class="alert alert-high">
+            ⚠ Severe weather detected. High delay chances. Please arrive early.
+        </div>
+    {% endif %}
+
+    <a href="/search_flights">← Back to Flights</a>
+</div>
+
+</body>
+</html>

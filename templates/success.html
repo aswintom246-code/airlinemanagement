@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booking Confirmed | SKYFLY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    width:460px;
+    padding:45px;
+    border-radius:18px;
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+    text-align:center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Animated check circle */
+.checkmark{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    border:6px solid #28a745;
+    margin:0 auto 20px;
+    position:relative;
+    animation: pop 0.5s ease forwards;
+}
+
+.checkmark::after{
+    content:'';
+    position:absolute;
+    left:28px;
+    top:42px;
+    width:25px;
+    height:50px;
+    border-right:6px solid #28a745;
+    border-bottom:6px solid #28a745;
+    transform:rotate(45deg);
+}
+
+h2{
+    color:#003d99;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:14px;
+    margin:8px 0;
+    color:#555;
+}
+
+.booking-id{
+    font-weight:bold;
+    color:#007bff;
+    margin-top:15px;
+    font-size:15px;
+}
+
+.btn{
+    margin-top:20px;
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(to right,#007bff,#0056d2);
+    transition:0.3s;
+}
+
+.btn.green{
+    background:linear-gradient(to right,#28a745,#1e7e34);
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+textarea{
+    width:90%;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    background:#003d99;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.logout{
+    margin-top:20px;
+    display:inline-block;
+    padding:10px 20px;
+    border-radius:8px;
+    background:linear-gradient(to right,#ff416c,#ff4b2b);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pop{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="checkmark"></div>
+
+<h2>Booking Confirmed!</h2>
+
+<p>Your ticket has been successfully booked.</p>
+<p>Thank you for choosing <b>SkyFly Airlines</b>.</p>
+
+<p class="booking-id">
+Booking ID: {{ booking.id }}
+</p>
+
+<a href="/download_pass/{{ booking.id }}" class="btn green">
+⬇ Download Boarding Pass (PDF)
+</a>
+
+<br>
+
+<a href="/search_flights" class="btn">
+Book Another Flight
+</a>
+
+<h3>Rate Your Experience</h3>
+
+<form action="/feedback" method="POST">
+
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<select name="rating">
+<option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+<option value="4">⭐⭐⭐⭐ Good</option>
+<option value="3">⭐⭐⭐ Average</option>
+<option value="2">⭐⭐ Poor</option>
+<option value="1">⭐ Very Bad</option>
+</select>
+
+<br><br>
+
+<textarea name="comment" rows="4" cols="40"></textarea>
+
+<br><br>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+<!-- Added Logout Button -->
+<br>
+<a href="/logout" class="logout">Logout</a>
+
+</div>
+
+</body>
+</html>

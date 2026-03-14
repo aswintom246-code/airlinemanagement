@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment | SKYFLY</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body{
+            margin:0;
+            font-family:'Segoe UI', sans-serif;
+            background:linear-gradient(135deg,#141e30,#243b55);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .card{
+            background:white;
+            width:420px;
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 20px 45px rgba(0,0,0,.3);
+        }
+
+        h2{
+            text-align:center;
+            color:#003d99;
+            margin-bottom:20px;
+        }
+
+        .info{
+            background:#f4f8ff;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:20px;
+            font-size:14px;
+        }
+
+        .info p{
+            margin:6px 0;
+        }
+
+        .amount{
+            color:#dc3545;
+            font-weight:bold;
+            font-size:18px;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        .form-group input{
+            width:100%;
+            padding:10px;
+            border-radius:8px;
+            border:1px solid #ddd;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:linear-gradient(to right,#28a745,#1e7e34);
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:15px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover{
+            opacity:.9;
+        }
+
+        .note{
+            text-align:center;
+            font-size:12px;
+            color:#777;
+            margin-top:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+<h2>💳 Payment Gateway</h2>
+
+<div class="info">
+    <p><strong>Passenger:</strong> {{ data.passenger_name }}</p>
+    <p><strong>Seat:</strong> {{ data.seat }}</p>
+    <p><strong>Class:</strong> {{ data.seat_class }}</p>
+    <p><strong>Total Amount:</strong> 
+        <span class="amount">₹{{ data.amount }}</span>
+    </p>
+</div>
+
+<form method="POST" action="/process_payment">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-group">
+        <input type="text" placeholder="Card Number (Dummy)" required>
+    </div>
+
+    <div class="form-group">
+        <input type="text" placeholder="Card Holder Name" required>
+    </div>
+
+    <div class="form-group">
+        <input type="text" placeholder="Expiry MM/YY" required>
+    </div>
+
+    <div class="form-group">
+        <input type="password" placeholder="CVV" required>
+    </div>
+
+    <button type="submit">Pay Now</button>
+
+</form>
+
+<div class="note">
+    * This is a simulated payment for project demonstration.
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Flight</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#eef4ff;
+            padding:40px;
+            text-align:center;
+        }
+
+        .box{
+            background:white;
+            width:500px;
+            margin:auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,.15);
+        }
+
+        input, select{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+            border-radius:6px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            padding:10px;
+            border:none;
+            border-radius:6px;
+            width:100%;
+            margin-top:10px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+<h2>✏️ Edit Flight</h2>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <input type="text" name="flight_number" value="{{ flight.flight_number }}" required>
+    <input type="text" name="source" value="{{ flight.source }}" required>
+    <input type="text" name="destination" value="{{ flight.destination }}" required>
+    <input type="date" name="date" value="{{ flight.date }}" required>
+    <input type="time" name="time" value="{{ flight.time }}" required>
+    <input type="number" name="price" value="{{ flight.price }}" required>
+
+    <input type="number" name="seats_business" value="{{ flight.seats_business }}" required>
+    <input type="number" name="seats_premium" value="{{ flight.seats_premium }}" required>
+    <input type="number" name="seats_economy" value="{{ flight.seats_economy }}" required>
+
+    <select name="status">
+        <option value="Active" {% if flight.status == "Active" %}selected{% endif %}>Active</option>
+        <option value="Cancelled" {% if flight.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+    </select>
+
+    <button type="submit">Update Flight</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

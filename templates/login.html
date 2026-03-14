@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkyFly Airlines - Login</title>
+   <style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+
+    background-image: url("{{ url_for('static', filename='images/login_bg.jpg') }}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+        .login-container {
+            background:rgba(255,255,255,0.9);
+            padding: 40px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #16325c;
+        }
+
+        .register-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>✈ SkyFly Airlines</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="error">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+       <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="text" name="email" placeholder="email" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <br>
+<a href="/forgot_password" style="font-size:14px; color:blue;">
+    Forgot Password?
+</a>
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account?  
+            <a href="/register">Register Here</a>
+        </div>
+    </div>
+
+</body>
+</html>

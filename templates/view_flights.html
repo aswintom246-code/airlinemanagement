@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Flights | Admin</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f8ff;
+    padding:30px;
+    text-align:center;
+}
+
+h2{
+    color:#003d99;
+    margin-bottom:20px;
+}
+
+.table-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+    font-size:14px;
+}
+
+th{
+    background:#003d99;
+    color:white;
+}
+
+tr:hover{
+    background:#f2f6ff;
+}
+
+/* Status Colors */
+.active{
+    color:green;
+    font-weight:bold;
+}
+
+.cancelled{
+    color:red;
+    font-weight:bold;
+}
+
+/* Buttons */
+.edit-btn{
+    background:#ffc107;
+    color:black;
+    padding:6px 12px;
+    text-decoration:none;
+    border-radius:6px;
+    margin-right:5px;
+}
+
+.cancel-btn{
+    background:#dc3545;
+    color:white;
+    padding:6px 12px;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+.activate-btn{
+    background:#28a745;
+    color:white;
+    padding:6px 12px;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 18px;
+    background:#007bff;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>✈ Manage Flights</h2>
+
+<div class="table-box">
+
+<table>
+<tr>
+<th>ID</th>
+<th>Flight</th>
+<th>Route</th>
+<th>Date</th>
+<th>Time</th>
+<th>Base Price (₹)</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+{% for f in flights %}
+<tr>
+<td>{{ f.id }}</td>
+<td>{{ f.flight_number }}</td>
+<td>{{ f.source }} → {{ f.destination }}</td>
+<td>{{ f.date }}</td>
+<td>{{ f.time }}</td>
+<td>₹{{ f.price }}</td>
+
+<td class="{% if f.status=='Active' %}active{% else %}cancelled{% endif %}">
+    {{ f.status }}
+</td>
+
+<td>
+
+    <!-- EDIT BUTTON -->
+    <a href="{{ url_for('edit_flight', flight_id=f.id) }}" 
+       class="edit-btn">Edit</a>
+
+    <!-- CANCEL / ACTIVATE -->
+    {% if f.status == 'Active' %}
+        <a href="{{ url_for('cancel_flight', flight_id=f.id) }}" 
+           class="cancel-btn"
+           onclick="return confirm('Cancel this flight?')">
+           Cancel
+        </a>
+    {% else %}
+        <a href="{{ url_for('activate_flight', flight_id=f.id) }}" 
+           class="activate-btn"
+           onclick="return confirm('Reactivate this flight?')">
+           Activate
+        </a>
+    {% endif %}
+
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+← Back to Dashboard
+</a>
+
+</body>
+</html>

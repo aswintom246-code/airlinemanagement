@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Bookings - SKYFLY AIRLINES</title>
+
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #dbe9ff, #f4f8ff);
+            padding: 30px;
+            text-align: center; 
+        }
+
+        h2 {
+            color: #003d99;
+            margin-bottom: 20px;
+        }
+
+        /* SEARCH BOX */
+        .search-box{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            margin-bottom:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .search-box input{
+            padding:8px;
+            margin:5px;
+            width:180px;
+            border-radius:6px;
+            border:1px solid #ccc;
+        }
+
+        .search-box button{
+            padding:8px 14px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .search-box a{
+            padding:8px 14px;
+            background:gray;
+            color:white;
+            border-radius:6px;
+            text-decoration:none;
+        }
+
+        .stats {
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #003d99;
+        }
+
+        .table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            min-width: 1000px;
+        }
+
+        th, td { 
+            padding: 12px; 
+            border-bottom: 1px solid #ddd; 
+            text-align: center;
+        }
+
+        th { 
+            background: #0066cc; 
+            color: white; 
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f7faff;
+        }
+
+        .badge-business {
+            background: #1b5e20;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .badge-premium {
+            background: #ff9800;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .badge-economy {
+            background: #0277bd;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #003d99;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 18px;
+            background: linear-gradient(to right, #007bff, #0056d2);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📘 All Bookings</h2>
+
+<!-- SEARCH FILTER -->
+<div class="search-box">
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="text" name="passenger_name" placeholder="Passenger Name">
+        <input type="text" name="flight_number" placeholder="Flight Number">
+        <input type="date" name="date">
+        <button type="submit">Search</button>
+        <a href="/view_bookings">Reset</a>
+    </form>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    Total Bookings: {{ bookings|length }}
+    &nbsp; | &nbsp;
+    Total Revenue:
+    ₹{{ bookings|sum(attribute='amount') if bookings else 0 }}
+</div>
+
+<div class="table-box">
+    <table>
+        <tr>
+            <th>Booking ID</th>
+            <th>Passenger Name</th>
+            <th>Flight Number</th>
+            <th>Flight Date</th>
+            <th>Seat</th>
+            <th>Seat Class</th>
+            <th>Amount (₹)</th>
+        </tr>
+
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.passenger_name }}</td>
+            <td>{{ b.flight_number }}</td>
+            <td>{{ b.date }}</td>
+            <td>{{ b.seat }}</td>
+
+            <td>
+                {% if b.seat_class == "Business" %}
+                    <span class="badge-business">Business</span>
+                {% elif b.seat_class == "Premium" %}
+                    <span class="badge-premium">Premium</span>
+                {% else %}
+                    <span class="badge-economy">Economy</span>
+                {% endif %}
+            </td>
+
+            <td class="amount">₹{{ b.amount }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<a href="/admin_dashboard" class="back-btn">← Back to Dashboard</a>
+
+</body>
+</html>

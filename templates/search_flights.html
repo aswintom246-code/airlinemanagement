@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Flights | SKYFLY</title>
+
+<style>
+
+/* ================= MODERN AIRLINE BACKGROUND ================= */
+body {
+    font-family: 'Segoe UI', Arial;
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg,#003d99,#00c6ff);
+    min-height:100vh;
+    text-align:center;
+}
+
+/* Hero Header */
+.hero{
+    padding:50px 20px 20px;
+    color:white;
+}
+
+.hero h1{
+    font-size:36px;
+    letter-spacing:2px;
+    margin-bottom:5px;
+}
+
+.hero p{
+    opacity:0.9;
+    font-size:16px;
+}
+
+/* Top Bar */
+.top-bar {
+    width: 85%;
+    margin: auto;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.my-book-btn {
+    background:#28a745;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.my-book-btn:hover{
+    transform:scale(1.05);
+}
+
+/* Search Card */
+.search-box {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    width: 85%;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* Inputs */
+input {
+    padding: 12px;
+    margin: 8px;
+    width: 240px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size:14px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    background: linear-gradient(to right,#003d99,#0066ff);
+    color: white;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight:bold;
+}
+
+/* Table */
+table {
+    width: 95%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    font-size: 14px;
+}
+
+th {
+    background: linear-gradient(to right,#003d99,#0066ff);
+    color: white;
+}
+
+/* Seat Button */
+.seat-btn {
+    background:linear-gradient(to right,#003d99,#0066ff);
+    color:white;
+    padding:6px 12px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+.available-title{
+    color:white;
+    margin-top:30px;
+    font-size:24px;
+}
+
+/* ===== FLIGHT CARD STYLE ===== */
+
+.flight-card{
+background:white;
+width:85%;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:left;
+}
+
+.flight-header{
+font-weight:bold;
+font-size:18px;
+margin-bottom:10px;
+color:#003d99;
+}
+
+.flight-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:15px 0;
+}
+
+.flight-time h2{
+margin:0;
+font-size:22px;
+}
+
+.flight-time p{
+margin:0;
+color:#555;
+}
+
+.flight-duration{
+text-align:center;
+color:#666;
+}
+
+.flight-price{
+font-size:24px;
+font-weight:bold;
+color:#003d99;
+}
+
+.flight-actions{
+margin-top:15px;
+display:flex;
+gap:10px;
+}
+
+/* ================= CHATBOT CSS ================= */
+
+.chatbot-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#003d99;
+color:white;
+border:none;
+width:60px;
+height:60px;
+border-radius:50%;
+font-size:26px;
+cursor:pointer;
+z-index:9999;
+}
+
+.chatbot{
+position:fixed;
+bottom:100px;
+right:25px;
+width:320px;
+height:420px;
+background:white;
+border-radius:15px;
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+display:none;
+flex-direction:column;
+overflow:hidden;
+z-index:9999;
+}
+
+.chat-header{
+background:#003d99;
+color:white;
+padding:12px;
+font-weight:bold;
+}
+
+.chat-body{
+flex:1;
+padding:10px;
+overflow-y:auto;
+font-size:14px;
+}
+
+.chat-input{
+display:flex;
+border-top:1px solid #ddd;
+}
+
+.chat-input input{
+flex:1;
+border:none;
+padding:10px;
+}
+
+.chat-input button{
+background:#003d99;
+color:white;
+border:none;
+padding:10px;
+}
+
+.bot-msg{
+background:#eef4ff;
+padding:8px;
+margin:5px 0;
+border-radius:8px;
+}
+
+.user-msg{
+background:#d1ffd6;
+padding:8px;
+margin:5px 0;
+border-radius:8px;
+text-align:right;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<h1>✈ SKYFLY AIRLINES</h1>
+<p>Fly Beyond Expectations</p>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div style="
+background:#d4edda;
+color:#155724;
+padding:12px;
+margin:20px auto;
+width:60%;
+border-radius:10px;
+font-weight:bold;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+">
+{{ messages[0] }}
+</div>
+{% endif %}
+{% endwith %}
+
+</div>
+
+<h2 style="color:white;">Search Flights</h2>
+
+{% if session.get('role') == 'user' %}
+<div class="top-bar">
+<a href="/my_bookings" class="my-book-btn">📘 My Bookings</a>
+</div>
+{% endif %}
+
+<!-- SEARCH BOX -->
+<div class="search-box">
+<form method="POST" action="/search_flights">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<input list="source_list"
+       name="source"
+       placeholder="Search Source Airport..."
+       autocomplete="off"
+       style="text-transform:uppercase"
+       required>
+
+<datalist id="source_list">
+{% for airport in airports %}
+<option value="{{ airport.iata }}">
+{{ airport.city }} - {{ airport.country }} ({{ airport.iata }})
+</option>
+{% endfor %}
+</datalist>
+
+<input list="destination_list"
+       name="destination"
+       placeholder="Search Destination Airport..."
+       autocomplete="off"
+       style="text-transform:uppercase"
+       required>
+
+<datalist id="destination_list">
+{% for airport in airports %}
+<option value="{{ airport.iata }}">
+{{ airport.city }} - {{ airport.country }} ({{ airport.iata }})
+</option>
+{% endfor %}
+</datalist>
+
+<input type="date" name="date" id="flightDate" required>
+
+<button type="submit">Search</button>
+
+</form>
+</div>
+
+{% if flights %}
+
+<h2 class="available-title">Available Flights</h2>{% for f in flights %}
+
+<div class="flight-card"><div class="flight-header">
+✈ {{ f.flight_number }}
+</div><div class="flight-row"><div class="flight-time">
+<h2>{{ f.time }}</h2>
+<p>{{ f.source }}</p>
+</div>
+
+<div class="flight-duration">
+→ Direct Flight →
+</div>
+
+<div class="flight-time">
+<h2>{{ f.destination }}</h2>
+<p>Destination</p>
+</div><div class="flight-price">
+₹ {{ f.dynamic_price }}
+</div></div><p style="color:#ff5722;font-weight:bold;">
+{{ f.prediction }}
+</p><div class="flight-actions"><a href="{{ url_for('select_seat', flight_id=f.id) }}" class="seat-btn">
+Select Seat
+</a><a href="{{ url_for('confirm_booking', flight_id=f.id) }}" class="seat-btn">
+Continue
+</a><a href="{{ url_for('weather', airport_code=f.destination) }}"
+style="background:#17a2b8;color:white;padding:6px 12px;border-radius:6px;text-decoration:none;">
+🌤 Weather
+</a>
+
+</div></div>{% endfor %}
+
+{% endif %}
+
+
+
+
+<!-- SCRIPT FOR DATE RESTRICTION -->
+
+<script>
+let today = new Date().toISOString().split("T")[0];
+document.getElementById("flightDate").setAttribute("min", today);
+</script>
+
+<!-- ================= CHATBOT ================= -->
+
+<button class="chatbot-btn" onclick="toggleChat()">💬</button>
+
+<div class="chatbot" id="chatbot">
+
+<div class="chat-header">
+SKYFLY Assistant
+</div>
+
+<div class="chat-body" id="chatBody">
+<div class="bot-msg">Hello 👋 How can I help you?</div>
+</div>
+
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+function toggleChat(){
+let bot=document.getElementById("chatbot");
+if(bot.style.display==="flex"){bot.style.display="none";}
+else{bot.style.display="flex";}
+}
+
+function sendMessage(){
+
+let input=document.getElementById("userInput").value;
+let chat=document.getElementById("chatBody");
+
+if(input.trim()==="") return;
+
+chat.innerHTML+="<div class='user-msg'>"+input+"</div>";
+
+
+let reply="Sorry, I didn't understand. Try asking about flights, booking, seats, baggage or ticket.";
+
+input = input.toLowerCase();
+
+/* GREETING */
+
+if(input.includes("hi") || input.includes("hello") || input.includes("hey"))
+reply="Hello 👋 Welcome to SKYFLY Airlines! How can I help you today?";
+
+else if(input.includes("good morning"))
+reply="Good morning ☀ Welcome to SKYFLY Airlines.";
+
+else if(input.includes("good evening"))
+reply="Good evening 🌙 How can I assist you today?";
+
+/* FLIGHT SEARCH */
+
+else if(input.includes("search flight"))
+reply="Use the search form above to find flights.";
+
+else if(input.includes("find flight"))
+reply="Enter source, destination and travel date to search flights.";
+
+else if(input.includes("available flight"))
+reply="Available flights will appear after you search.";
+
+/* BOOKING */
+
+else if(input.includes("book flight"))
+reply="Search a flight, choose a seat, then confirm booking.";
+
+else if(input.includes("how to book"))
+reply="Steps: Search flight → Select seat → Confirm booking.";
+
+else if(input.includes("booking process"))
+reply="Booking process is simple: Search → Seat selection → Confirm ticket.";
+
+else if(input.includes("booking"))
+reply="You can see all your bookings in 'My Bookings'.";
+
+/* SEAT */
+
+else if(input.includes("seat"))
+reply="Click 'Select Seat' to choose your seat.";
+
+else if(input.includes("seat selection"))
+reply="Seat selection lets you choose your preferred seat.";
+
+else if(input.includes("window seat"))
+reply="Window seats are available depending on availability.";
+
+else if(input.includes("aisle seat"))
+reply="Aisle seats provide easier access during the flight.";
+
+/* SEAT AVAILABILITY */
+
+else if(input.includes("seat availability"))
+reply="Seat availability changes as passengers book seats.";
+
+else if(input.includes("almost full"))
+reply="That flight has very few seats remaining.";
+
+else if(input.includes("filling fast"))
+reply="Seats are getting booked quickly.";
+
+/* PRICE */
+
+else if(input.includes("price"))
+reply="Ticket prices depend on demand and seat availability.";
+
+else if(input.includes("cheap flight"))
+reply="Book early to get cheaper ticket prices.";
+
+else if(input.includes("expensive"))
+reply="Prices increase when flights get closer to full.";
+
+/* TICKET */
+
+else if(input.includes("ticket"))
+reply="After booking you can download or email your ticket.";
+
+else if(input.includes("boarding pass"))
+reply="Boarding pass will be available after booking.";
+
+else if(input.includes("download ticket"))
+reply="Download ticket from My Bookings.";
+
+else if(input.includes("email ticket"))
+reply="Click Email Ticket to receive your ticket in email.";
+
+/* CANCEL */
+
+else if(input.includes("cancel booking"))
+reply="Go to My Bookings and click Cancel to cancel your ticket.";
+
+else if(input.includes("refund"))
+reply="Refund policy depends on airline cancellation rules.";
+
+/* WEATHER */
+
+else if(input.includes("weather"))
+reply="Click Weather button to check destination weather.";
+
+else if(input.includes("rain"))
+reply="Weather conditions may affect flight schedules.";
+
+/* BAGGAGE */
+
+else if(input.includes("baggage"))
+reply="Passengers are allowed baggage within airline limits.";
+
+else if(input.includes("luggage"))
+reply="Please follow luggage weight restrictions.";
+
+else if(input.includes("hand baggage"))
+reply="Hand baggage is allowed in the cabin with weight limits.";
+
+/* CHECK-IN */
+
+else if(input.includes("check in"))
+reply="Online check-in opens before departure.";
+
+else if(input.includes("boarding time"))
+reply="Boarding usually starts 30-45 minutes before departure.";
+
+else if(input.includes("airport"))
+reply="Please arrive at airport 2 hours before departure.";
+
+/* FLIGHT STATUS */
+
+else if(input.includes("flight status"))
+reply="Flight status is displayed in the search results.";
+
+else if(input.includes("delayed"))
+reply="Delayed flights will show status 'Delayed'.";
+
+else if(input.includes("cancelled flight"))
+reply="Cancelled flights cannot be booked.";
+
+/* AIRLINE SERVICES */
+
+else if(input.includes("food"))
+reply="Meals may be available depending on airline service.";
+
+else if(input.includes("wifi"))
+reply="Some flights may offer WiFi services.";
+
+else if(input.includes("entertainment"))
+reply="In-flight entertainment depends on airline facilities.";
+
+/* ACCOUNT */
+
+else if(input.includes("login"))
+reply="Use your email and password to login.";
+
+else if(input.includes("register"))
+reply="Create an account to book flights.";
+
+else if(input.includes("forgot password"))
+reply="Use the Forgot Password option to reset your password.";
+
+/* HELP */
+
+else if(input.includes("help"))
+reply="I can help with flights, booking, seat selection, tickets, baggage and weather.";
+
+else if(input.includes("support"))
+reply="Please contact SKYFLY support for assistance.";
+
+/* THANKS */
+
+else if(input.includes("thanks") || input.includes("thank you"))
+reply="You're welcome 😊 Have a pleasant journey with SKYFLY Airlines!";
+
+/* BYE */
+
+else if(input.includes("bye") || input.includes("goodbye"))
+reply="Goodbye 👋 Safe travels!";
+chat.innerHTML+="<div class='bot-msg'>"+reply+"</div>";
+
+document.getElementById("userInput").value="";
+chat.scrollTop=chat.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>

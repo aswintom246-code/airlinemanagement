@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Send Notification | SKYFLY</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#003d99,#00c6ff);
+margin:0;
+padding:0;
+text-align:center;
+min-height:100vh;
+}
+
+.container{
+background:white;
+width:420px;
+margin:80px auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h2{
+color:#003d99;
+margin-bottom:20px;
+}
+
+input, textarea{
+width:90%;
+padding:10px;
+margin-top:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:#003d99;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.flash{
+color:green;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>✈ Send Flight Notification</h2>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="flash">
+{{ messages[0] }}
+</div>
+{% endif %}
+{% endwith %}
+
+<form method="POST" action="/send_notification">
+
+<!-- IMPORTANT FIX -->
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<label>Flight ID</label><br>
+<input type="number" name="flight_id" required>
+
+<br><br>
+
+<label>Message</label><br>
+<textarea name="message" rows="5" required></textarea>
+
+<br><br>
+
+<button type="submit">Send Notification</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

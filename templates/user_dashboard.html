@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard | SKYFLY AIRLINES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbe9ff, #f4f8ff);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(to right, #007bff, #0056d2);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* WELCOME */
+        .welcome-card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-card h2 {
+            color: #003d99;
+            margin-bottom: 8px;
+        }
+
+        .welcome-card p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* SEARCH CARD */
+        .search-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            max-width: 420px;
+            margin: auto;
+        }
+
+        .search-card h3 {
+            text-align: center;
+            color: #003d99;
+            margin-bottom: 20px;
+        }
+
+        .search-card input {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .search-card button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            background: linear-gradient(to right, #007bff, #0056d2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-card button:hover {
+            opacity: 0.9;
+        }
+
+        /* LOGOUT */
+        .logout {
+            display: block;
+            width: 160px;
+            margin: 40px auto;
+            text-align: center;
+            background: linear-gradient(to right, #dc3545, #b52a37);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* CHATBOT */
+        .chatbot {
+            width: 320px;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .chat-header {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 14px 14px 0 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .chat-body {
+            height: 220px;
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: none;
+            padding: 10px;
+        }
+
+        .chat-input button {
+            width: 70px;
+            border: none;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        .bot {
+            color: #003d99;
+            margin-bottom: 8px;
+        }
+
+        .user {
+            text-align: right;
+            color: green;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .chatbot {
+                width: 90%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>✈ SKYFLY AIRLINES</h1>
+    <p>User Dashboard</p>
+</header>
+
+<div class="container">
+
+    <!-- WELCOME -->
+    <div class="welcome-card">
+        <h2>Welcome 👋</h2>
+        <p>Search flights, select seats, and book tickets easily.</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-card">
+        <h3>🔍 Search Flights</h3>
+
+        <form action="/search_flights" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="source" placeholder="Source" required>
+            <input type="text" name="destination" placeholder="Destination" required>
+            <input type="date" name="date" required>
+            <button type="submit">Search Flights</button>
+        </form>
+    </div>
+
+</div>
+
+<a href="/logout" class="logout">Logout</a>
+
+<!-- CHATBOT -->
+<div class="chatbot">
+    <div class="chat-header">🤖 SkyFly Assistant</div>
+    <div class="chat-body" id="chatBody">
+        <div class="bot">Hello 👋 I’m SkyFly Assistant. How can I help you?</div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Ask something...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const chat = document.getElementById("chatBody");
+    chat.innerHTML += `<div class="user">${msg}</div>`;
+    input.value = "";
+
+    fetch("/chatbot", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: msg})
+    })
+    .then(res => res.json())
+    .then(data => {
+        chat.innerHTML += `<div class="bot">${data.reply}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    });
+}
+</script>
+
+</body>
+</html>

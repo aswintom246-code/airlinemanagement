@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Bookings - SKYFLY AIRLINES</title>
+
+<style>
+body { 
+    font-family: Arial, sans-serif; 
+    background: linear-gradient(135deg, #dbe9ff, #f4f8ff);
+    padding: 30px;
+    text-align: center; 
+}
+
+h2 {
+    color: #003d99;
+    margin-bottom: 20px;
+}
+
+.table-box {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    width: 100%;
+    overflow-x: auto;
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+}
+
+th, td { 
+    padding: 12px; 
+    border-bottom: 1px solid #ddd; 
+    text-align: center;
+}
+
+th { 
+    background: #0066cc; 
+    color: white; 
+}
+
+tr:hover {
+    background: #f7faff;
+}
+
+.badge-business {
+    background: #1b5e20;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.badge-premium {
+    background: #ff9800;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.badge-economy {
+    background: #0277bd;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.amount {
+    font-weight: bold;
+    color: #003d99;
+}
+
+.status-confirmed {
+    color: green;
+    font-weight: bold;
+}
+
+.status-cancelled {
+    color: red;
+    font-weight: bold;
+}
+
+.payment-paid {
+    color: green;
+    font-weight: bold;
+}
+
+.payment-refunded {
+    color: orange;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: red;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.download-btn {
+    background: #007bff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📘 My Bookings</h2>
+
+<div class="table-box">
+<table>
+<tr>
+    <th>Booking ID</th>
+    <th>Passenger</th>
+    <th>Flight</th>
+    <th>Date</th>
+    <th>Seat</th>
+    <th>Class</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Payment</th>
+    <th>Refund</th>
+    <th>Download</th>
+    <th>Action</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b.id }}</td>
+    <td>{{ b.passenger_name }}</td>
+    <td>{{ b.flight_number }}</td>
+    <td>{{ b.date }}</td>
+    <td>{{ b.seat }}</td>
+
+    <td>
+
+<a href="/cancel_booking/{{ b.id }}"
+style="background:red;color:white;padding:6px 10px;border-radius:6px;text-decoration:none;"
+onclick="return confirm('⚠ Are you sure you want to cancel this booking?')">
+Cancel
+</a>
+
+<a href="/send_ticket/{{ b.id }}"
+style="background:green;color:white;padding:6px 10px;border-radius:6px;text-decoration:none;margin-left:6px;">
+📧 Email Ticket
+</a>
+
+</td>
+
+    <td>
+        {% if b.seat_class == "Business" %}
+            <span class="badge-business">Business</span>
+        {% elif b.seat_class == "Premium" %}
+            <span class="badge-premium">Premium</span>
+        {% else %}
+            <span class="badge-economy">Economy</span>
+        {% endif %}
+    </td>
+
+    <td class="amount">₹{{ b.amount }}</td>
+
+    <!-- Status -->
+    <td>
+        {% if b.status == "Confirmed" %}
+            <span class="status-confirmed">Confirmed</span>
+        {% else %}
+            <span class="status-cancelled">Cancelled</span>
+        {% endif %}
+    </td>
+
+    <!-- Payment -->
+    <td>
+        {% if b.payment_status == "Paid" %}
+            <span class="payment-paid">Paid</span>
+        {% elif b.payment_status == "Refunded" %}
+            <span class="payment-refunded">Refunded</span>
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <!-- Refund -->
+    <td>
+        {% if b.status == "Cancelled" %}
+            ₹{{ b.refund_amount }}
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <!-- Download -->
+    <td>
+        {% if b.status == "Confirmed" %}
+            <a href="{{ url_for('download_pass', booking_id=b.id) }}" class="download-btn">
+                Download
+            </a>
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <!-- Cancel -->
+    <td>
+        {% if b.status == "Confirmed" %}
+            <a href="{{ url_for('cancel_booking', booking_id=b.id) }}"
+               onclick="return confirm('Are you sure you want to cancel? 20% cancellation fee will apply.');"
+               class="cancel-btn">
+                Cancel
+            </a>
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+</body>
+</html>

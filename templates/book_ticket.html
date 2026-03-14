@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Ticket</title>
+    <style>
+        body{
+            font-family:Arial;
+            background:#eef4ff;
+            text-align:center;
+            padding:30px;
+        }
+        .box{
+            background:white;
+            width:400px;
+            margin:auto;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 5px 15px rgba(0,0,0,.2);
+        }
+        input{
+            width:90%;
+            padding:10px;
+            margin:8px;
+            border-radius:6px;
+            border:1px solid #ccc;
+        }
+        button{
+            padding:10px 20px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>✈ Booking Details</h2>
+
+<div class="box">
+
+<p><b>Flight:</b> {{ flight.flight_number }}</p>
+<p><b>Route:</b> {{ flight.source }} → {{ flight.destination }}</p>
+<p><b>Seat:</b> {{ seat }}</p>
+<p><b>Base Price:</b> ₹{{ flight.price }}</p>
+
+<form method="POST" action="/confirm_booking">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="flight_id" value="{{ flight.id }}">
+    <input type="hidden" name="amount" value="{{ flight.price }}">
+
+    <input type="text" name="name" placeholder="Passenger Name" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="number" name="age" placeholder="Age" required><br>
+    <input type="text" name="gender" placeholder="Gender" required><br>
+
+    <button type="submit">Confirm Booking</button>
+</form>
+
+</div>
+
+</body>
+</html>

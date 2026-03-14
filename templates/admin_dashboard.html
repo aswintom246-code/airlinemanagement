@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard - SKYFLY AIRLINES</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* ===== GLOBAL ===== */
+* { box-sizing: border-box; }
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    transition: 0.4s;
+}
+
+/* ===== LIGHT MODE ===== */
+body.light-mode {
+    background: linear-gradient(135deg,#e3f2fd,#ffffff);
+    color:#222;
+}
+
+body.light-mode .card,
+body.light-mode .stat-card,
+body.light-mode .chart-box {
+    background:white;
+    color:#222;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.05);
+}
+
+.header-right {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logout {
+    padding:8px 18px;
+    background:linear-gradient(to right,#ff416c,#ff4b2b);
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.theme-toggle {
+    padding:7px 14px;
+    border-radius:25px;
+    border:none;
+    cursor:pointer;
+    background:rgba(255,255,255,0.15);
+    color:white;
+}
+
+/* ===== NOTIFICATIONS ===== */
+.notification {
+    position: relative;
+    cursor: pointer;
+    font-size:20px;
+}
+
+.badge {
+    background:red;
+    color:white;
+    border-radius:50%;
+    padding:3px 7px;
+    font-size:12px;
+    margin-left:5px;
+}
+
+.notif-box {
+    display:none;
+    position:absolute;
+    right:0;
+    top:35px;
+    width:300px;
+    background:white;
+    color:black;
+    border-radius:12px;
+    padding:10px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    max-height:300px;
+    overflow-y:auto;
+    z-index:999;
+}
+
+.notif-box div {
+    padding:8px;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+}
+
+/* ===== CONTENT ===== */
+.container { padding:50px; }
+
+.stats-container {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    gap:30px;
+    margin-bottom:70px;
+}
+
+.stat-card {
+    background:rgba(255,255,255,0.08);
+    padding:35px;
+    border-radius:22px;
+    text-align:center;
+}
+
+.chart-box {
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:25px;
+    margin-bottom:70px;
+}
+
+.card-container {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    gap:30px;
+}
+
+.card {
+    background:rgba(255,255,255,0.08);
+    padding:35px;
+    border-radius:22px;
+    text-align:center;
+}
+
+.btn {
+    display:inline-block;
+    padding:10px 22px;
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+}
+
+footer {
+    text-align:center;
+    padding:30px;
+    opacity:.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>✈ SkyFly Airlines — Admin Dashboard</h1>
+    <div class="header-right">
+
+        <div class="notification" onclick="toggleNotifications()">
+            🔔 <span id="notifCount" class="badge">0</span>
+            <div class="notif-box" id="notifBox"></div>
+        </div>
+
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="stats-container">
+    <div class="stat-card"><p>Total Flights</p><h2>{{ stats.total_flights }}</h2></div>
+    <div class="stat-card"><p>Total Users</p><h2>{{ stats.total_users }}</h2></div>
+    <div class="stat-card"><p>Total Bookings</p><h2>{{ stats.total_bookings }}</h2></div>
+    <div class="stat-card"><p>Total Revenue (₹)</p><h2>{{ stats.total_revenue }}</h2></div>
+</div>
+
+<div class="chart-box">
+    <h3>📊 System Performance Analytics</h3>
+    <canvas id="adminChart"></canvas>
+</div>
+
+<div class="card-container">
+
+    <div class="card">
+        <h3>Add Flight</h3>
+        <a class="btn" href="/add_flight">Add</a>
+    </div>
+
+    <div class="card">
+        <h3>Manage Flights</h3>
+        <a class="btn" href="/view_flights">View</a>
+    </div>
+
+    <div class="card">
+        <h3>Search Flights</h3>
+        <a class="btn" href="/search_flights">Search</a>
+    </div>
+
+    <div class="card">
+        <h3>View Bookings</h3>
+        <a class="btn" href="/view_bookings">Bookings</a>
+    </div>
+
+    <div class="card">
+        <h3>Send Notification</h3>
+        <a class="btn" href="/admin_notification">Notify</a>
+    </div>
+
+</div>
+
+</div>
+
+<footer>© 2026 SkyFly Airlines | Admin Panel</footer>
+
+<script>
+
+/* ===== THEME ===== */
+function toggleTheme() {
+    document.body.classList.toggle("light-mode");
+}
+
+/* ===== CHART ===== */
+const ctx = document.getElementById('adminChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Flights', 'Users', 'Bookings'],
+        datasets: [{
+            label: 'System Data',
+            data: [
+                {{ stats.total_flights }},
+                {{ stats.total_users }},
+                {{ stats.total_bookings }}
+            ],
+            backgroundColor: ['#00c6ff','#a18cd1','#ffb347']
+        }]
+    }
+});
+
+/* ===== NOTIFICATIONS ===== */
+function toggleNotifications() {
+    const box = document.getElementById("notifBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function loadNotifications(){
+    fetch("/get_notifications")
+    .then(res => res.json())
+    .then(data => {
+        const box = document.getElementById("notifBox");
+        const count = document.getElementById("notifCount");
+
+        box.innerHTML = "";
+        count.innerText = data.length;
+
+        data.forEach(n => {
+            let div = document.createElement("div");
+            div.innerText = n.message;
+            box.appendChild(div);
+        });
+    });
+}
+
+loadNotifications();
+setInterval(loadNotifications, 10000);
+
+</script>
+
+</body>
+</html>

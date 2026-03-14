@@ -1,0 +1,141 @@
+/* ===== Global ===== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ===== Login Page ===== */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container {
+    width: 350px;
+    padding: 30px;
+    border-radius: 20px;
+
+    /* Glass Effect */
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* ===== Buttons ===== */
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: linear-gradient(to right,#00c6ff,#0072ff);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(to right,#28a745,#1e7e34);
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(to right,#ff416c,#ff4b2b);
+    color: white;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-danger:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* ===== Admin Dashboard ===== */
+.dashboard-body {
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+.dashboard-container {
+    width: 70%;
+    margin: auto;
+    margin-top: 80px;
+    padding: 40px;
+    border-radius: 20px;
+
+    /* Glass Effect */
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+/* ===== Tables ===== */
+table {
+    width: 95%;
+    margin: 40px auto;
+    border-collapse: collapse;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+table th, table td {
+    padding: 12px;
+    text-align: center;
+}
+
+table th {
+    background: rgba(0,0,0,0.3);
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+}
+
+table tr:hover {
+    background: rgba(255,255,255,0.15);
+    transition: 0.3s;
+}
+
+/* Input fields inside flight booking form */
+table input {
+    width: 90%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+}
